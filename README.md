@@ -1,5 +1,7 @@
 # SessionDeck / Facilitator desk
 
+**[Open the live app](https://sessiondeck-alpha.vercel.app/)** · [Verified QA](docs/QA.md)
+
 **Stay in the session.** A private, offline-ready agenda and timing workstation for technical workshops, class activities and community meetups. No logins, no remote timeline, no attendee tracking. This source release is newly reconstructed, not a byte-identical restore of the earlier temporary build.
 
 ## Core workflow
@@ -22,7 +24,7 @@ npm run build
 npm run serve
 ```
 
-Open http://localhost:8012. Static host output directory: `dist/`. Vercel configuration provides restrictive security headers, but no project or deployment is claimed here. First access requires a network; the PWA shell can cache for later offline use. An install prompt may appear on supported browsers; no physical-device install has been tested.
+Open http://localhost:8012. Static host output directory: `dist/`. The Vercel production deployment uses restrictive security headers. First access requires a network; the PWA shell can cache for later offline use. An install prompt may appear on supported browsers; no physical-device install has been tested.
 
 Browser tests require Python Playwright and a compatible Chromium executable. Start the server, then run `CHROMIUM_EXECUTABLE=/path/to/chromium python tests/browser.py`. See the QA record for actual completed checks.
 
@@ -64,3 +66,7 @@ A high-contrast cobalt and paper layout with a dedicated clock panel, restrained
 | ![Phone-width facilitator view](docs/facilitator-390.png) | ![Phone-width presentation](docs/presentation-mobile.png) |
 
 [Actual QA results](docs/QA.md) · [Sample printable PDF](docs/sample-print.pdf)
+
+## Release verification
+
+Public production demo: https://sessiondeck-alpha.vercel.app/. Signed-out 390px Chromium smoke verified the fictional five-block, 60-minute agenda, actual start/pause timer, presentation view with facilitator notes hidden, actual Markdown download, no horizontal overflow and no JavaScript page errors. All nine served static assets matched the locally verified build byte-for-byte. Cold offline timer/reload and offline agenda writes were verified locally; hosted offline and physical phone installation were not verified.
