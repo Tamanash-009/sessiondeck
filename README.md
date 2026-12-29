@@ -4,6 +4,24 @@
 
 **Stay in the session.** A private, offline-ready agenda and timing workstation for technical workshops, class activities and community meetups. No logins, no remote timeline, no attendee tracking. This source release is newly reconstructed, not a byte-identical restore of the earlier temporary build.
 
+## App preview
+
+![Workshop agenda and live desk](docs/facilitator-desktop.png)
+
+![Presentation stage with a large clock and upcoming block](docs/presentation-desktop.png)
+
+| Mobile live desk | Mobile presentation |
+| --- | --- |
+| ![Phone-width facilitator view](docs/facilitator-390.png) | ![Phone-width presentation](docs/presentation-mobile.png) |
+
+[Actual QA results](docs/QA.md) · [Sample printable PDF](docs/sample-print.pdf)
+
+## Who it is for and why it matters
+
+**Workshop facilitators, lecturers, community organizers and internal training teams** need a simple way to manage a timed agenda without juggling a spreadsheet and a separate stopwatch. SessionDeck combines a sequenced plan, a live clock, private facilitator notes and a distraction-free presentation view in one browser.
+
+Prepare the agenda, adjust activities, keep track of overtime, show the current and next block to participants, and export the run sheet for future reuse. The presentation mode hides your private notes; it is designed for a shared screen in the same tab, not a remote broadcast.
+
 ## Core workflow
 
 1. Create or rename a workshop; add up to 60 agenda blocks. Each block has a title, 1–180 minute planned duration, activity type and optional facilitator notes.
@@ -30,15 +48,20 @@ Browser tests require Python Playwright and a compatible Chromium executable. St
 
 ## Architecture
 
+```mermaid
+flowchart TD
+    A[Agenda blocks and notes] --> B[app.js facilitator controls]
+    B --> C[model.js validated agenda state]
+    C --> D[Epoch-based timer and reorder logic]
+    D --> E[Facilitator desk]
+    D --> F[Presentation stage without notes]
+    C --> G[Browser local storage]
+    C --> H[Markdown, print, JSON backup]
+    I[Static build and manifest] --> J[Service worker offline shell]
+    J --> B
 ```
-index.html / style.css  -- facilitator and presentation views
-app.js                  -- DOM, form validation and timer UI
-model.js                -- safe state, reordering, epoch timer, export
-sw.js                   -- local offline shell
-manifest.webmanifest    -- PWA metadata
-tests/                  -- model + actual Chromium assertions
-build.mjs               -- static dist preparation
-```
+
+`public/app.js` connects the facilitator and presentation views, while `public/model.js` validates workshop state and calculates elapsed time, planned minutes, reordering and exports. `build.mjs` produces the static deployment.
 
 ## Privacy, security & limits
 
@@ -54,18 +77,6 @@ build.mjs               -- static dist preparation
 ## Product design
 
 A high-contrast cobalt and paper layout with a dedicated clock panel, restrained chartless agenda, original app icon, direct controls, visible elapsed progress and accessible native dialogs. Motion is intentionally minimal and reduced-motion preferences are respected. Mobile prioritizes the live clock; a presentation view hides planning controls.
-
-## Preview
-
-![Workshop agenda and live desk](docs/facilitator-desktop.png)
-
-![Presentation stage with a large clock and upcoming block](docs/presentation-desktop.png)
-
-| Mobile live desk | Mobile presentation |
-| --- | --- |
-| ![Phone-width facilitator view](docs/facilitator-390.png) | ![Phone-width presentation](docs/presentation-mobile.png) |
-
-[Actual QA results](docs/QA.md) · [Sample printable PDF](docs/sample-print.pdf)
 
 ## Release verification
 
