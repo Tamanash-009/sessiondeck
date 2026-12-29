@@ -1,0 +1,1 @@
+{"name":"sessiondeck","version":"1.1.0","type":"module","private":true,"scripts":{"build":"node build.mjs","test":"node --test tests/model.test.mjs","serve":"python3 -m http.server 8012 --directory dist"},"engines":{"node":">=20"}}

@@ -1,0 +1,6 @@
+# Actual reconstructed-release verification
+- 49/49 Node model tests passed for state validation, reorder, safe Markdown serialization, and epoch timer start/pause/resume, exact boundaries, overtime, clock rollback clamping and restart.
+- Production static build and JavaScript syntax checks passed.
+- 52/52 actual Chromium 158 browser checks passed. Tested add/edit/reorder/delete/rename, explicit confirm/cancel, timer running/pause/reload/resume/reset/next, real elapsed clock, restored elapsed overtime fixture, real same-tab presentation mode with underlying notes and controls hidden, actual Markdown and backup downloads, validated restore/malformed rejection, cross-tab changes, A4 PDF bytes, cold offline reload, live clock across offline reload and persisted offline agenda writes, 320/390/768 sizes without horizontal overflow, editor initial focus and Escape, mobile stage layout, labeled form inputs, no page errors or foreign requests.
+- Seven genuine screenshots from the tested build with fictional data; desktop/mobile inspected. Stage screenshot showed underlying facilitator UI before the fix; final version hides it physically and semantically, and final screenshot confirmed no underlying content.
+- Chromium only; no actual hosted/physical phone, Safari/Firefox, screen reader, second-device broadcast, or Vercel deployment tested.
